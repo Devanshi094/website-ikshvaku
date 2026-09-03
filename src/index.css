@@ -1,0 +1,1078 @@
+@import "tailwindcss";
+
+/* ========================================
+   THEME — paper / ink editorial system
+   ======================================== */
+
+@theme {
+  /* Core palette */
+  --color-ink: #191A1F;
+  --color-paper: #F2F0EB;
+  --color-marine: #2F4B8F;
+  --color-clay: #B4674A;
+
+  /* Fonts */
+  --font-sans: 'Manrope', 'Helvetica Neue', Helvetica, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-script: 'Caveat', cursive;
+}
+
+/* Custom properties only — no cascade weight of their own */
+:root {
+  --ink: #191A1F;
+  --paper: #F2F0EB;
+  --blue: #2F4B8F;
+  --clay: #B4674A;
+  --blur: 24px;
+
+  /* Hairlines — the rules that structure every section */
+  --rule-strong: rgba(25, 26, 31, .14);
+  --rule: rgba(25, 26, 31, .09);
+
+  /* Ink at opacity — the only text colours used */
+  --ink-70: rgba(25, 26, 31, .70);
+  --ink-62: rgba(25, 26, 31, .62);
+  --ink-55: rgba(25, 26, 31, .55);
+  --ink-45: rgba(25, 26, 31, .45);
+  --ink-35: rgba(25, 26, 31, .35);
+}
+
+/* ========================================
+   BASE
+   ======================================== */
+
+@layer base {
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Native smooth scrolling. Deliberately not a JS scroll library: those
+       intercept wheel and touch input to re-animate it, which adds latency,
+       fights trackpad and phone momentum, and breaks find-in-page. The
+       browser's own implementation runs on the compositor and respects the
+       user's motion setting for free. */
+    scroll-behavior: smooth;
+
+    /* Every anchor jump — native #links, scrollIntoView, the section rail —
+       stops clear of the fixed navbar instead of landing under it. */
+    scroll-padding-top: 104px;
+
+    /* Stops iOS Safari inflating body copy when the phone is rotated */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-wrap: pretty;
+  }
+
+  /* Safari < 16 has no overflow-x: clip */
+  @supports not (overflow-x: clip) {
+    body {
+      overflow-x: hidden;
+    }
+  }
+
+  /* Long unbroken strings (emails, URLs) must never widen a phone layout */
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  a,
+  span {
+    overflow-wrap: break-word;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+  }
+
+  /* Form controls carry an intrinsic min-content width (default size/cols)
+     that would otherwise stretch any grid or flex track holding them. */
+  input,
+  textarea,
+  select {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  ::selection {
+    background: rgba(47, 75, 143, .16);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--paper);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(25, 26, 31, .22);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(25, 26, 31, .35);
+  }
+}
+
+/* ========================================
+   COMPONENTS
+   Everything below sits in the `components` layer so Tailwind utilities
+   (hidden, flex, gap-*, …) always win when they are applied alongside.
+   ======================================== */
+
+@layer components {
+
+  /* ---- Page backdrop: washes over a masked grid ---- */
+
+  .paper-field {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 15% 8%, rgba(255, 255, 255, .9), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 88% 82%, rgba(47, 75, 143, .13), transparent 62%),
+      radial-gradient(ellipse 45% 40% at 70% 4%, rgba(180, 103, 74, .09), transparent 62%);
+  }
+
+  .paper-grid {
+    position: fixed;
+    inset: -25%;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(25, 26, 31, .055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(25, 26, 31, .055) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000, transparent);
+    -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000, transparent);
+  }
+
+  /* Local grid for panels that need their own texture */
+  .grid-texture {
+    background-image:
+      linear-gradient(rgba(25, 26, 31, .05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(25, 26, 31, .05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .grid-texture-light {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* ---- Glass surfaces ---- */
+
+  .glass {
+    background: rgba(255, 255, 255, .6);
+    backdrop-filter: blur(var(--blur)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, .85);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, .9) inset,
+      0 24px 60px -40px rgba(25, 26, 31, .55);
+    border-radius: 16px;
+  }
+
+  .glass-quiet {
+    background: rgba(255, 255, 255, .55);
+    backdrop-filter: blur(var(--blur)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, .8);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, .9) inset,
+      0 20px 50px -38px rgba(25, 26, 31, .55);
+    border-radius: 14px;
+  }
+
+  .glass-deep {
+    background: rgba(255, 255, 255, .62);
+    backdrop-filter: blur(var(--blur)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, .88);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, .95) inset,
+      0 30px 80px -50px rgba(25, 26, 31, .6);
+    border-radius: 20px;
+  }
+
+  /* Interactive glass — cards that respond to the cursor */
+  .glass-hover {
+    transition: border-color .4s cubic-bezier(.16, 1, .3, 1),
+      background-color .4s cubic-bezier(.16, 1, .3, 1),
+      transform .4s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .glass-hover:hover {
+    border-color: rgba(47, 75, 143, .35);
+    background: rgba(255, 255, 255, .78);
+    transform: translateY(-3px);
+  }
+
+  .ink-panel {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* Client logos arrive in three unrelated brand palettes. Rendering them
+     monochrome keeps the page coherent; colour returns on hover so the marks
+     are still recognisable. */
+  .client-logo {
+    filter: grayscale(1) contrast(1.05);
+    opacity: .72;
+    transition: filter .4s cubic-bezier(.16, 1, .3, 1), opacity .4s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .group:hover .client-logo,
+  .client-logo:hover {
+    filter: none;
+    opacity: 1;
+  }
+
+  /* ---- Typography ---- */
+
+  .font-script {
+    font-family: var(--font-script);
+  }
+
+  /* Small-caps label above every heading */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink-45);
+  }
+
+  .eyebrow-rule::before {
+    content: '';
+    width: 26px;
+    height: 1.5px;
+    background: var(--clay);
+    display: block;
+    flex-shrink: 0;
+  }
+
+  /* The numbered marker on the right of a section header.
+     nowrap only once there is room — on phones it would set a min-content
+     floor wide enough to push the whole grid track past the viewport. */
+  .section-index {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink-45);
+    white-space: normal;
+  }
+
+  @media (min-width: 768px) {
+    .section-index {
+      white-space: nowrap;
+    }
+  }
+
+  .display-xl {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6.4vw, 88px);
+    line-height: .96;
+    letter-spacing: -.042em;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  /* Narrow phones: the 42px floor is wider than the gutter allows */
+  @media (max-width: 400px) {
+    .display-xl {
+      font-size: 36px;
+      letter-spacing: -.035em;
+    }
+  }
+
+  .display-lg {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4.2vw, 56px);
+    line-height: 1.02;
+    letter-spacing: -.04em;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  /* Narrow phones: the 30px floor makes a long word wider than the padded
+     panel it sits in, which cannot shrink below its min-content. */
+  @media (max-width: 400px) {
+    .display-lg {
+      font-size: 26px;
+      letter-spacing: -.032em;
+    }
+  }
+
+  .display-md {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.8vw, 50px);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .display-sm {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+  }
+
+  .stat-figure {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    /* Figures line up in a column instead of jittering between rows */
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The A.01 / P.01 / D.01 reference marks the portfolio is organised around.
+     Every capability, system and engagement mode is located on this grid. */
+  .grid-ref {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    font-variant-numeric: tabular-nums;
+    color: var(--clay);
+  }
+
+  .grid-ref-quiet {
+    color: var(--ink-35);
+  }
+
+  /* Sits in the top-right of a plate, like a drawing number */
+  .plate-mark {
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-35);
+  }
+
+  /* Hairline column of items — the schedule pattern used throughout */
+  .schedule {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .schedule-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .lede {
+    font-size: clamp(16px, 1.3vw, 18.5px);
+    line-height: 1.65;
+    color: var(--ink-70);
+  }
+
+  /* ---- Section scaffolding ---- */
+
+  .section {
+    position: relative;
+    padding: clamp(56px, 9vw, 120px) 0;
+  }
+
+  /* Deliberately no `content-visibility: auto` here. It is the usual advice
+     for a long page carrying this many backdrop-filter surfaces, but sections
+     on this site vary from ~400px to ~5000px tall, so any single
+     contain-intrinsic-size estimate is wrong by a wide margin: measured, the
+     document height drifted by 4023px during a scroll from top to bottom and
+     the scrollbar jumped as each section resolved. A jittering scrollbar is a
+     worse experience than the compositing work it saves. */
+
+  /* Fluid gutters; content settles at the design's 1200px from 1280px up */
+  .shell {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 32px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 40px;
+    }
+  }
+
+  /* h2 on the left, "01 — Label" on the right, hairline underneath.
+     Stacks on phones so the nowrap index never squeezes the heading. */
+  .section-head {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  @media (min-width: 768px) {
+    .section-head {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 18px;
+    }
+  }
+
+  /* ---- Buttons ---- */
+
+  .btn-ink,
+  .btn-glass,
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 24px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .35s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .btn-ink {
+    color: #fff;
+    background: var(--ink);
+    border: 1px solid var(--ink);
+  }
+
+  .btn-ink:hover {
+    color: #fff;
+    background: var(--blue);
+    border-color: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -24px rgba(47, 75, 143, .9);
+  }
+
+  .btn-glass {
+    background: rgba(255, 255, 255, .6);
+    backdrop-filter: blur(var(--blur)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, .85);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .9) inset;
+  }
+
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, .85);
+    border-color: rgba(47, 75, 143, .3);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(25, 26, 31, .2);
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  /* Inverted variants for ink-on-dark sections */
+  .on-dark .btn-ink {
+    background: #fff;
+    color: var(--ink);
+    border-color: #fff;
+  }
+
+  .on-dark .btn-ink:hover {
+    background: rgba(255, 255, 255, .88);
+    color: var(--ink);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .8);
+  }
+
+  .on-dark .btn-outline {
+    border-color: rgba(255, 255, 255, .28);
+    color: #fff;
+  }
+
+  .on-dark .btn-outline:hover {
+    border-color: #fff;
+  }
+
+  .btn-sm {
+    padding: 11px 18px;
+    font-size: 13.5px;
+  }
+
+  /* Narrow phones: tighten so two buttons still sit on one row */
+  @media (max-width: 400px) {
+
+    .btn-ink,
+    .btn-glass,
+    .btn-outline {
+      padding: 13px 18px;
+      font-size: 14px;
+      gap: 7px;
+    }
+
+    .btn-sm {
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+  }
+
+  /* Text link with a travelling arrow */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+    transition: gap .3s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .link-arrow:hover {
+    color: var(--blue);
+    gap: 13px;
+  }
+
+  /* ---- Data rows: label left, figure right ---- */
+
+  .rule-list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .rule-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rule-row:last-child {
+    border-bottom: 0;
+  }
+
+  .rule-label {
+    font-size: 13.5px;
+    color: var(--ink-55);
+  }
+
+  .rule-value {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The small blue block used as a bullet / logo mark */
+  .mark-bar {
+    display: block;
+    width: 9px;
+    height: 20px;
+    background: var(--blue);
+    flex-shrink: 0;
+  }
+
+  /* ---- Form controls ---- */
+
+  .field {
+    width: 100%;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    font-family: inherit;
+    color: var(--ink);
+    background: rgba(255, 255, 255, .65);
+    border: 1px solid rgba(25, 26, 31, .14);
+    border-radius: 10px;
+    transition: all .3s ease;
+  }
+
+  .field::placeholder {
+    color: var(--ink-35);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--blue);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(47, 75, 143, .12);
+  }
+
+  .field-label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-45);
+    margin-bottom: 9px;
+  }
+
+  .on-dark .field {
+    color: #fff;
+    background: rgba(255, 255, 255, .08);
+    border-color: rgba(255, 255, 255, .18);
+  }
+
+  .on-dark .field::placeholder {
+    color: rgba(255, 255, 255, .35);
+  }
+
+  .on-dark .field:focus {
+    background: rgba(255, 255, 255, .14);
+    border-color: rgba(255, 255, 255, .5);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .08);
+  }
+
+  /* ---- Scroll reveal ---- */
+
+  /* Only opacity and transform are animated, so a reveal never triggers
+     layout or paint — the compositor handles it off the main thread and the
+     scroll stays at frame rate. */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity .55s cubic-bezier(.22, .61, .36, 1),
+      transform .55s cubic-bezier(.22, .61, .36, 1);
+  }
+
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---- Animation utilities ---- */
+
+  .animate-bob {
+    animation: om-bob 2.6s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeInUp .8s cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  .animate-drift {
+    animation: drift 7s ease-in-out infinite;
+  }
+
+  /* Entrance stagger. Named apart from Tailwind's `delay-*`, which sets
+     transition-delay and would not touch these animations. */
+  .stagger-1 {
+    animation-delay: 100ms;
+  }
+
+  .stagger-2 {
+    animation-delay: 200ms;
+  }
+
+  .stagger-3 {
+    animation-delay: 300ms;
+  }
+
+  .stagger-4 {
+    animation-delay: 400ms;
+  }
+
+  .stagger-5 {
+    animation-delay: 500ms;
+  }
+
+  .stagger-6 {
+    animation-delay: 600ms;
+  }
+
+  /* Typing cursor for the hero */
+  .typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--clay);
+    margin-left: 5px;
+    animation: blink 1s steps(1) infinite;
+    vertical-align: -.08em;
+  }
+
+  /* ---- Chat demo ---- */
+
+  .chat-bubble {
+    max-width: 86%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    animation: fadeInUp .4s cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  .chat-bubble-user {
+    margin-left: auto;
+    background: var(--ink);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .chat-bubble-ai {
+    background: rgba(255, 255, 255, .9);
+    border: 1px solid var(--rule-strong);
+    color: var(--ink);
+    border-bottom-left-radius: 4px;
+  }
+
+  .processing-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+    animation: processingDots 1.4s infinite;
+  }
+
+  .processing-dot:nth-child(2) {
+    animation-delay: .2s;
+  }
+
+  .processing-dot:nth-child(3) {
+    animation-delay: .4s;
+  }
+
+  /* ---- Floating WhatsApp button ----
+     Stacking order on this site: page 1 · rail 130 · navbar 140 · mobile
+     sheet 150 · burger 160. The button takes 120 so it clears page content
+     but never covers navigation. */
+
+  .wa-fab {
+    position: fixed;
+    z-index: 120;
+    right: clamp(16px, 3.2vw, 28px);
+    /* Clears the iOS home indicator on phones that have one */
+    bottom: calc(clamp(16px, 3.2vw, 28px) + env(safe-area-inset-bottom, 0px));
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #25D366;
+    color: #fff;
+
+    box-shadow:
+      0 4px 12px -2px rgba(25, 26, 31, .28),
+      0 12px 28px -8px rgba(37, 211, 102, .5);
+    transition:
+      transform .35s cubic-bezier(.16, 1, .3, 1),
+      box-shadow .35s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .wa-fab:hover {
+    color: #fff;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow:
+      0 6px 16px -2px rgba(25, 26, 31, .32),
+      0 18px 38px -10px rgba(37, 211, 102, .62);
+  }
+
+  .wa-fab:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .wa-fab-glyph {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Label reveal. Hidden from layout until hover so it cannot widen the
+     button's hit area or catch a stray tap. */
+  .wa-fab-tip {
+    position: absolute;
+    right: calc(100% + 12px);
+    white-space: nowrap;
+    padding: 8px 13px;
+    border-radius: 9px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    box-shadow: 0 10px 26px -14px rgba(25, 26, 31, .9);
+    opacity: 0;
+    transform: translateX(6px);
+    pointer-events: none;
+    transition:
+      opacity .3s cubic-bezier(.16, 1, .3, 1),
+      transform .3s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .wa-fab:hover .wa-fab-tip,
+  .wa-fab:focus-visible .wa-fab-tip {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Touch pointers have no hover, so the tooltip would only ever flash on tap */
+  @media (pointer: coarse) {
+    .wa-fab-tip {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .wa-fab {
+      width: 50px;
+      height: 50px;
+    }
+
+    .wa-fab-glyph {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  /* The mobile menu's backdrop is translucent — without this the button
+     would show through it while the menu is open. */
+  body.menu-open .wa-fab {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ---- Section rail: fixed progress navigator ---- */
+
+  .rail {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 130;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-end;
+  }
+
+  .rail-stop {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: none;
+    border: 0;
+    padding: 7px 0;
+    cursor: pointer;
+  }
+
+  .rail-label {
+    opacity: 0;
+    transform: translateX(5px);
+    transition: all .4s cubic-bezier(.16, 1, .3, 1);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-55);
+    white-space: nowrap;
+  }
+
+  .rail-mark {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: rgba(25, 26, 31, .25);
+    transition: all .4s cubic-bezier(.16, 1, .3, 1);
+  }
+
+  .rail-stop.is-active .rail-mark {
+    width: 40px;
+    height: 2px;
+    background: var(--blue);
+  }
+
+  /* The rail lives in the gutter, so it only appears once there is one.
+     Below 1440px there is no room at all. */
+  @media (max-width: 1439px) {
+    .rail {
+      display: none;
+    }
+  }
+
+  /* 1440–1699 (13"/14" Macs): marks only. The label must leave the layout
+     entirely, not just go transparent — an opacity:0 label still widens the
+     rail, and its button would swallow clicks over the content column. */
+  @media (max-width: 1699px) {
+    .rail-label {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1700px) {
+
+    .rail-stop:hover .rail-label,
+    .rail-stop.is-active .rail-label {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Coarse pointers never get a hover-reveal rail */
+  @media (pointer: coarse) {
+    .rail {
+      display: none;
+    }
+  }
+}
+
+/* ========================================
+   KEYFRAMES
+   ======================================== */
+
+@keyframes om-bob {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes processingDots {
+
+  0%,
+  20% {
+    opacity: .15;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: .15;
+  }
+}
+
+@keyframes drift {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: .35;
+  }
+
+  50% {
+    transform: translate(6px, -12px);
+    opacity: .7;
+  }
+}
+
+/* ========================================
+   MOTION PREFERENCES
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
