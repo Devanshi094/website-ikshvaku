@@ -588,7 +588,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .core-float { animation: none; }
+  html:not(.motion-forced) .core-float { animation: none; }
 }
 
 /* ---- Story components ---- */

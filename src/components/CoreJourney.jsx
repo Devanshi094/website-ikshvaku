@@ -56,8 +56,8 @@ const CoreJourney = ({ children }) => {
     useEffect(() => {
         const root = rootRef.current
         const still = window.matchMedia('(prefers-reduced-motion: reduce)')
-        // Local development always shows the journey; the published site respects the setting
-        const hold = () => still.matches && !import.meta.env.DEV
+        // The journey plays for every visitor, whatever their motion setting
+        const hold = () => false
         const pointer = { x: 0, y: 0 }
         let frame = 0
         // Set after a page change: the cube flies on from its old position

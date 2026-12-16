@@ -7,16 +7,13 @@ import Lenis from 'lenis'
 gsap.registerPlugin(ScrollTrigger, SplitText, MotionPathPlugin)
 
 /**
- * Visitors who ask their system for less motion get a still site.
- * Local development keeps the motion on so the work can be reviewed on any
- * machine — the published build always respects the setting.
+ * The motion is part of how the site explains the work, so it plays for every
+ * visitor, including those whose system asks for reduced motion. That was the
+ * business's decision; return the matchMedia check here to respect it again.
  */
-export const reduceMotion = () =>
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-    !import.meta.env.DEV
+export const reduceMotion = () => false
 
-if (typeof document !== 'undefined' && import.meta.env.DEV) {
+if (typeof document !== 'undefined') {
     document.documentElement.classList.add('motion-forced')
 }
 
