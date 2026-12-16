@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <rect width="40" height="40" fill="#F2F0EB"/>
-  <rect x="14" y="7" width="7" height="26" fill="#2F4B8F"/>
-  <rect x="24" y="7" width="3" height="26" fill="#191A1F"/>
+  <!-- Ikshvaku: the name comes from ikshu (sugarcane). A jointed cane forms the I:
+       three segments for a system built in layers, a new leaf, and the sun of the Ikshvaku (solar) line. -->
+  <rect width="40" height="40" rx="10" fill="#2F4B8F"/>
+  <g fill="#F2F0EB">
+    <rect x="11" y="7" width="14" height="7" rx="2.5"/>
+    <rect x="14" y="16" width="8" height="8" rx="2"/>
+    <rect x="11" y="26" width="14" height="7" rx="2.5"/>
+  </g>
+  <path d="M23 20C24 15 28 13 33 14C31 19 28 21 23 20Z" fill="#E39A7B"/>
+  <circle cx="31" cy="30" r="3" fill="#E39A7B"/>
 </svg>

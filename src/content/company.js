@@ -42,46 +42,37 @@ export const PROFILE = {
     ],
 
     proof:
-        'HDFC Life handed us a regulatory process with zero room for error. We automated it ' +
-        'end-to-end — it has been running in production ever since.',
+        'For HDFC Life we automated PAN-based verification and regulatory processing end to end, ' +
+        'cutting manual workload and improving reporting accuracy.',
 }
 
 /** Cumulative across the practice, 2019 – 2026. */
 export const METRICS = {
     headline: [
-        { value: '7+', label: 'Years of experience' },
-        { value: '50+', label: 'Projects delivered' },
-        { value: '9+', label: 'Industries served' },
-        { value: '78+', label: 'Technologies in use' },
+        { value: '6', label: 'Core services' },
+        { value: '9', label: 'Industries served' },
+        { value: '20+', label: 'Live WordPress & Shopify sites' },
+        { value: '8', label: 'Named client engagements' },
     ],
     full: [
-        { value: '7+', label: 'Years of experience' },
-        { value: '50+', label: 'Projects delivered' },
-        { value: '15', label: 'Systems documented' },
-        { value: '9+', label: 'Industries served' },
-        { value: '6', label: 'SaaS products built' },
-        { value: '30+', label: 'Live WordPress & Shopify sites' },
-        { value: '78+', label: 'Technologies in use' },
-        { value: '48 hr', label: 'Average team onboarding' },
-        { value: '~40%', label: 'Cost saving vs. in-house hire' },
+        { value: '2019', label: 'Founded' },
+        { value: '6', label: 'Core services' },
+        { value: '20', label: 'Systems documented' },
+        { value: '9', label: 'Industries served' },
+        { value: '8', label: 'Named client engagements' },
+        { value: '20+', label: 'Live WordPress & Shopify sites' },
+        { value: '3', label: 'Ways to engage us' },
+        { value: '6', label: 'Engineering roles on offer' },
+        { value: '24/7', label: 'Scalable team coverage' },
     ],
     glance: [
-        {
-            title: 'Reach',
-            body: 'Nine industries, 30+ live commercial web properties and six SaaS products of our own.',
-        },
-        {
-            title: 'Depth',
-            body: 'Seven-plus years of engineering practice, and 78+ technologies in production.',
-        },
-        {
-            title: 'Speed',
-            body: 'Dedicated teams onboard in roughly 48 hours at about 40% of the cost of an equivalent in-house hire.',
-        },
+        { title: 'Since 2019', body: 'Working with clients across India and abroad.' },
+        { title: 'Six services', body: 'AI, data, backend, cloud, commerce and staff augmentation from one team.' },
+        { title: '20+ live sites', body: 'WordPress and Shopify properties delivered for client businesses.' },
     ],
 }
 
-export const CERTIFICATIONS = ['ISO 9001:2015', 'ISO 27001:2022 certified platform']
+export const CERTIFICATIONS = ['ISO Certified']
 
 /** The six load-bearing lines of work. Everything else sits on one of these. */
 export const CAPABILITIES = [
@@ -99,7 +90,7 @@ export const CAPABILITIES = [
             'Multi-agent AI systems with supervisor orchestration',
         ],
         reference:
-            'PAN automation and verification for HDFC Life; handwritten and multilingual document parsing; LangGraph multi-agent platform.',
+            'PAN automation for HDFC Life; document parsing for Vervali Systems; PARI AI for Pentaforce; BeautyBarn AI insights.',
     },
     {
         ref: 'A.02',
@@ -115,7 +106,7 @@ export const CAPABILITIES = [
             'Scheduled dumps, archival and cleanup',
         ],
         reference:
-            'GCP Cloud Composer migration; configurable HR ingestion ETL; finance data engine over Postgres and OrientDB.',
+            'GCP Cloud Composer migration; configurable HR ingestion ETL; finance data engine; BeautyBarn analytics platform.',
     },
     {
         ref: 'A.03',
@@ -125,12 +116,12 @@ export const CAPABILITIES = [
             'Laravel, Django and FastAPI platform engineering',
             'Gaming, booking and session-tracking systems',
             'CRM, ERP and billing systems across domains',
-            'SaaS ecosystems and multi-tenant products',
+            'Card issuing and payment processing platforms',
             'Secure REST API design and optimised MySQL architecture',
             'Role-based access and audit trails',
         ],
         reference:
-            'Gaming cafe platform; recruitment platform; SprintCart channel sales platform; CRM and ERP programme.',
+            'Gaming cafe and recruitment platforms; CRM and ERP programme; card platform for NU Payment Technologies; survey automation for Qualtrics; SprintCart.',
     },
     {
         ref: 'A.04',
@@ -145,7 +136,7 @@ export const CAPABILITIES = [
             'Monitoring, logging and cost optimisation',
         ],
         reference:
-            'Airflow orchestration on GCP, Dockerised Django and FastAPI services behind Nginx and Gunicorn, CI/CD across AWS, Azure and GCP.',
+            'Airflow orchestration on GCP; Django and FastAPI services on Docker, Nginx and Gunicorn across AWS, Azure and GCP.',
     },
     {
         ref: 'A.05',
@@ -160,22 +151,20 @@ export const CAPABILITIES = [
             'Full-stack storefront builds and migrations',
         ],
         reference:
-            '30+ live WordPress and Shopify properties, from jewellery and fashion storefronts to finance and news publishing.',
+            'Live WordPress and Shopify properties, from jewellery and food storefronts to finance and news publishing.',
     },
     {
         ref: 'A.06',
-        title: 'IT Staff Augmentation',
+        title: 'IT Staff Augmentation & Recruitment',
         summary: "Engineers who join a client's team and are accountable inside it.",
         items: [
             'Dedicated developers, project-based or long-term',
             'Cross-functional remote and hybrid teams',
-            '~48 hour average onboarding',
-            '~40% typical cost saving against in-house hiring',
             '24/7 scalable team coverage',
             'Technical screening and recruitment support',
         ],
         reference:
-            'Dedicated backend, AI, data and commerce engineers embedded in client teams on project-based or long-term engagement.',
+            'Dedicated engineers embedded in client teams; the AugmntX developer-hiring platform for Superlabs.',
     },
 ]
 
@@ -223,30 +212,14 @@ export const LIFECYCLE = [
  * permission to display.
  */
 export const CLIENTS = [
-    {
-        ref: 'C1',
-        name: 'HDFC Life',
-        sector: 'Insurance & Finance',
-        logoKey: 'hdfc-life',
-        body:
-            "PAN-based automation and verification, plus handwritten form extraction, for one of India's largest life insurers.",
-    },
-    {
-        ref: 'C2',
-        name: 'Vervali Systems',
-        sector: 'Technology Partner',
-        logoKey: 'vervali-systems',
-        body:
-            'Handwritten form extraction and multilingual marksheet parsing delivered as a technology partner.',
-    },
-    {
-        ref: 'C3',
-        name: 'Heckyl Technologies',
-        sector: 'FinTech',
-        logoKey: 'heckyl-technologies',
-        body:
-            'Domain-specific financial conversational AI over KPI, revenue and year-on-year analytics.',
-    },
+    { ref: 'C1', name: "HDFC Life", sector: "Insurance & Finance", logoKey: "hdfc-life", body: "PAN-based automation, verification and regulatory data processing." },
+    { ref: 'C2', name: "Vervali Systems", sector: "Technology Partner", logoKey: "vervali-systems", body: "Handwritten form extraction and multilingual marksheet parsing." },
+    { ref: 'C3', name: "Heckyl Technologies", sector: "FinTech", logoKey: "heckyl-technologies", body: "Domain-specific financial conversational AI over KPI, revenue and year-on-year analytics." },
+    { ref: 'C4', name: "NU Payment Technologies", sector: "Banking & Payments", logoKey: "nu-payment-technologies", body: "Card issuing and processing platform for banks: gift, virtual and NCMC cards." },
+    { ref: 'C5', name: "Qualtrics", sector: "Survey Automation", logoKey: "qualtrics", body: "Survey automation that sends client feedback surveys from daily CRM reports." },
+    { ref: 'C6', name: "Superlabs", sector: "Talent Platform", logoKey: "superlabs", body: "AugmntX, a platform linking developers and clients." },
+    { ref: 'C7', name: "Pentaforce Digital Solutions Pvt Ltd", sector: "BFSI Channel Sales", logoKey: "pentaforce", body: "SprintCart, their channel sales engagement product, and the PARI AI assistant." },
+    { ref: 'C8', name: "BeautyBarn", sector: "Beauty E-Commerce", logoKey: "beautybarn", body: "26 Ritual and an analytics dashboard, both built by us." },
 ]
 
 /** The flagship engagement, given its own treatment on the home page. */
@@ -297,7 +270,7 @@ export const PROJECTS = [
         ref: 'P.02',
         grid: 'A.01',
         title: 'Handwritten & Multilingual Document Extraction',
-        client: 'HDFC Life / Vervali Systems',
+        client: 'Vervali Systems',
         sector: 'Document Intelligence',
         body:
             'One extraction architecture run against two very different source types: field-level, ' +
@@ -355,6 +328,21 @@ export const PROJECTS = [
     },
     {
         ref: 'P.06',
+        grid: 'A.01',
+        title: "PARI AI — Multilingual Assistant",
+        client: "Pentaforce Digital Solutions",
+        sector: "BFSI Channel Sales",
+        body:
+            "A multilingual AI assistant that turns plain-language requests in English, Hinglish or Hindi into database answers and executable API calls for two business products, Genius Card and DigiSafe. It never performs writes itself.",
+        highlights: [
+            "47 API endpoints modelled",
+            "Structured API calls run with the user’s own session",
+            "Follow-up questions for missing fields",
+            "Python, FastAPI, Azure OpenAI and LangChain",
+        ],
+    },
+    {
+        ref: 'P.07',
         grid: 'A.02',
         title: 'GCP Cloud Composer Migration',
         sector: 'University Workflow / GCP Platform',
@@ -369,7 +357,7 @@ export const PROJECTS = [
         ],
     },
     {
-        ref: 'P.07',
+        ref: 'P.08',
         grid: 'A.02',
         title: 'ETL Automation for HR Data Ingestion',
         sector: 'Enterprise Data Pipeline',
@@ -384,7 +372,7 @@ export const PROJECTS = [
         ],
     },
     {
-        ref: 'P.08',
+        ref: 'P.09',
         grid: 'A.02',
         title: 'Finance Data Engine — Trading & Fund Analytics',
         sector: 'Financial Services / Data Platform',
@@ -399,7 +387,94 @@ export const PROJECTS = [
         ],
     },
     {
-        ref: 'P.09',
+        ref: 'P.10',
+        grid: 'A.02',
+        title: "BeautyBarn Analytics",
+        client: "BeautyBarn",
+        sector: "Beauty E-Commerce",
+        body:
+            "One place for store, marketing, web-traffic and logistics data, with AI-written insights and a chat assistant that answers from the data rather than from guesses.",
+        highlights: [
+            "Rules compute every number; the AI writes the wording",
+            "Chat answers list the data used",
+            "Role and module level permissions",
+            "Next.js, FastAPI, PostgreSQL, Redis and Google Gemini",
+        ],
+    },
+    {
+        ref: 'P.11',
+        grid: 'A.03',
+        title: "Card Issuing & Processing Platform",
+        client: "NU Payment Technologies",
+        sector: "Banking & Payments",
+        body:
+            "A platform on which banks issue gift, virtual and NCMC cards, with transaction processing and expense management among the services.",
+        highlights: [
+            "Integration modules for new banks and the NPCI switch",
+            "Changes to meet new regulatory standards",
+            "Work with external audit teams towards PCI DSS certification",
+        ],
+    },
+    {
+        ref: 'P.12',
+        grid: 'A.03',
+        title: 'SprintCart — Channel Sales Platform',
+        client: 'Pentaforce Digital Solutions',
+        sector: 'BFSI Channel Sales',
+        body:
+            'A channel sales engagement platform built for BFSI-scale distribution, running four ' +
+            'purpose-built modules for field teams and partner networks.',
+        highlights: [
+            'Genius Card — NFC digital business card with trackable interactions',
+            'DigiSafe — digital asset management with multilingual content',
+            'Supply Junction — indent-to-fulfilment with multi-level approvals',
+            'Jubilee — automated rewards, incentives and loyalty',
+        ],
+    },
+    {
+        ref: 'P.13',
+        grid: 'A.03',
+        title: "26 Ritual — Affiliate & Creator Payouts",
+        client: "BeautyBarn",
+        sector: "Beauty E-Commerce",
+        body:
+            "Beauty creators get trackable links, earn commission on the sales they drive and get paid, while the BeautyBarn storefront stays untouched.",
+        highlights: [
+            "Signed order webhooks with duplicate handling",
+            "Commission and payouts tracked separately",
+            "Append-only audit log",
+            "React, TypeScript, FastAPI, PostgreSQL and Docker",
+        ],
+    },
+    {
+        ref: 'P.14',
+        grid: 'A.03',
+        title: "Survey Automation",
+        client: "Qualtrics",
+        sector: "Survey Automation",
+        body:
+            "Python Django software that automates sending feedback surveys to clients, based on daily reports from the CRM system.",
+        highlights: [
+            "Backend designed for a large volume of surveys",
+            "Responses and user data managed through Django’s ORM",
+        ],
+    },
+    {
+        ref: 'P.15',
+        grid: 'A.03',
+        title: "AugmntX — Developer Hiring Platform",
+        client: "Superlabs",
+        sector: "Talent Platform",
+        body:
+            "A resource augmentation platform that links developers and clients, built on PHP CodeIgniter for scalability, security and performance.",
+        highlights: [
+            "Hire pre-vetted developers full-time, part-time or hourly",
+            "Developer profiles browsable by industry",
+            "Managed service with a dedicated success manager",
+        ],
+    },
+    {
+        ref: 'P.16',
         grid: 'A.03',
         title: 'Gaming Cafe Management System',
         sector: 'Laravel Platform',
@@ -414,7 +489,7 @@ export const PROJECTS = [
         ],
     },
     {
-        ref: 'P.10',
+        ref: 'P.17',
         grid: 'A.03',
         title: 'HR Recruitment Platform',
         client: 'Talent Sync Solutions',
@@ -430,23 +505,7 @@ export const PROJECTS = [
         ],
     },
     {
-        ref: 'P.11',
-        grid: 'A.03',
-        title: 'SprintCart — Channel Sales Platform',
-        sector: 'BFSI · ISO 27001:2022 certified',
-        body:
-            'A channel sales engagement platform built for BFSI-scale distribution, running four ' +
-            'purpose-built modules for field teams and partner networks. Client identity is withheld ' +
-            'at the client’s request.',
-        highlights: [
-            'Genius Card — NFC digital business card with trackable interactions',
-            'DigiSafe — digital asset management with multilingual content',
-            'Supply Junction — indent-to-fulfilment with multi-level approvals',
-            'Jubilee — automated rewards, incentives and loyalty',
-        ],
-    },
-    {
-        ref: 'P.12',
+        ref: 'P.18',
         grid: 'A.03',
         title: 'Enterprise CRM & ERP Programme',
         sector: 'Six sectors',
@@ -461,10 +520,10 @@ export const PROJECTS = [
         ],
     },
     {
-        ref: 'P.13',
+        ref: 'P.19',
         grid: 'A.05',
         title: 'WordPress Corporate Estate',
-        sector: 'Nine of 30+ live properties',
+        sector: 'Selected live properties',
         body:
             'Corporate and industry sites across infrastructure, consultancy, travel, gaming, consumer ' +
             'brands, finance and news, manufacturing and recruitment — layout, content architecture and ' +
@@ -477,10 +536,10 @@ export const PROJECTS = [
         ],
     },
     {
-        ref: 'P.14',
+        ref: 'P.20',
         grid: 'A.05',
         title: 'Shopify Commerce Estate',
-        sector: 'Jewellery, electronics, fashion, wellness, music',
+        sector: 'Jewellery, food, dance, wellness, music',
         body:
             'Storefront engineering at theme level rather than app configuration — across Just Love Fine ' +
             'Jewellery, ITT USA, Dance Design, Yoga Clermont, Asli Music and Wmark India.',
@@ -495,10 +554,10 @@ export const PROJECTS = [
 
 /** Nine sectors, each with its own tolerance for error. */
 export const INDUSTRIES = [
-    { num: '01', name: 'Insurance & Finance', body: 'Regulatory automation, compliance reporting, fund and trading analytics' },
-    { num: '02', name: 'Healthcare', body: 'Clinical assistants, HIPAA-aware architecture, appointment systems' },
-    { num: '03', name: 'Recruitment & HR', body: 'Recruitment platforms, HR data ingestion at scale, staffing' },
-    { num: '04', name: 'Retail & E-Commerce', body: 'Multi-agent retail systems, storefronts, churn and segmentation' },
+    { num: '01', name: 'Insurance & Finance', body: 'Regulatory automation, compliance reporting, card issuing and payments, fund analytics' },
+    { num: '02', name: 'Healthcare', body: 'Healthcare assistant proof of concept, HIPAA-aware architecture, appointment booking' },
+    { num: '03', name: 'Recruitment & HR', body: 'Recruitment and developer-hiring platforms, HR data ingestion, staffing' },
+    { num: '04', name: 'Retail & E-Commerce', body: 'Affiliate and analytics platforms for a beauty marketplace, retail systems, storefronts' },
     { num: '05', name: 'Infrastructure & Real Estate', body: 'Property CRM, interest and payment modules, society accounting' },
     { num: '06', name: 'Manufacturing', body: 'Business listing platforms, industrial web estates, inquiry workflows' },
     { num: '07', name: 'Education', body: 'ERP for examinations, attendance and library; multilingual marksheet extraction' },
@@ -510,7 +569,7 @@ export const INDUSTRY_NOTE =
     'The same extraction engine that reads an insurance form reads a marksheet. What changes ' +
     'between sectors is the tolerance for being wrong — and that is an architectural decision.'
 
-/** 78+ technologies, scheduled by layer rather than listed as a cloud of logos. */
+/** Technologies, scheduled by layer rather than listed as a cloud of logos. */
 export const TECH_LAYERS = [
     { layer: 'Languages', items: ['PHP', 'Python', 'JavaScript', 'Shell'] },
     { layer: 'Frameworks', items: ['Laravel', 'Django', 'FastAPI', 'CodeIgniter', 'Flask', 'React', 'SQLAlchemy'] },
@@ -546,12 +605,11 @@ export const ENGAGEMENT = [
         ref: 'D.02',
         title: 'Dedicated teams',
         summary:
-            "Engineers embedded in the client's own structure, reporting into their process. Roughly 48 hour average onboarding.",
+            "Engineers embedded in the client's own structure, reporting into their process.",
         items: [
             'Cross-functional remote teams',
             'Project-based or long-term engagement',
             '24/7 scalable coverage',
-            '~40% cost saving vs. in-house hiring',
         ],
     },
     {
@@ -602,8 +660,8 @@ export const AUGMENTATION_PROCESS = [
 ]
 
 export const AUGMENTATION_TERMS = [
-    { value: '48 hr', label: 'Average onboarding' },
-    { value: '~40%', label: 'Cost saving vs. in-house hire' },
+    { value: '6', label: 'Engineering roles on offer' },
+    { value: '4', label: 'Steps to a working engineer' },
     { value: '24/7', label: 'Scalable team coverage' },
 ]
 
@@ -624,7 +682,7 @@ export const WHAT_TO_SEND = [
     {
         num: '03',
         title: 'A gap',
-        body: 'A role or a whole function you need engineered now. Dedicated engineers onboard in roughly 48 hours.',
+        body: 'A role or a whole function you need engineered now.',
     },
 ]
 

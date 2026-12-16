@@ -22,13 +22,13 @@ const ClientMark = ({ name, logoKey }) => {
     }
 
     return (
-        <div className="h-[34px] flex items-center">
+        <div className="h-[34px] flex items-center flex-shrink-0">
             <img
                 src={src}
                 alt={name}
                 loading="lazy"
                 decoding="async"
-                className="client-logo max-h-[34px] w-auto max-w-[190px] object-contain object-left"
+                className="client-logo h-[34px] w-auto max-w-[190px] object-contain object-left"
             />
         </div>
     )

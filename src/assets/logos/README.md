@@ -1,7 +1,7 @@
 # Client logos
 
 Drop each client's logo in this folder using the exact filename below and it
-appears on the home page automatically, in the "Engaged by" cards. No code
+appears automatically on the home page ("Who trusts us") and in the "Engaged by" cards. No code
 change is needed.
 
 | File | Client |
@@ -9,6 +9,11 @@ change is needed.
 | `hdfc-life.svg` | HDFC Life |
 | `vervali-systems.svg` | Vervali Systems |
 | `heckyl-technologies.svg` | Heckyl Technologies |
+| `nu-payment-technologies.svg` | NU Payment Technologies |
+| `qualtrics.svg` | Qualtrics |
+| `superlabs.svg` | Superlabs |
+| `pentaforce.svg` | Pentaforce |
+| `beautybarn.svg` | BeautyBarn |
 
 `.png` and `.webp` work too — the extension does not matter, only the name
 before it.
