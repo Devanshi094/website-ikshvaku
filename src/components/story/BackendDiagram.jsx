@@ -5,7 +5,7 @@
  */
 const Row = ({ label, children }) => (
     <div className="grid sm:grid-cols-[110px_1fr] gap-3 items-center" data-reveal>
-        <span className="text-[11.5px] font-bold tracking-[0.1em] uppercase text-ink/40">{label}</span>
+        <span className="text-[11.5px] font-bold tracking-[0.1em] uppercase text-ink/65">{label}</span>
         <div className="flex flex-wrap gap-2">{children}</div>
     </div>
 )

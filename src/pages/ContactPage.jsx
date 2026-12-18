@@ -3,6 +3,7 @@ import { AnimatePresence, motion as Motion } from 'motion/react'
 import { CONTACT, buildEnquiryMailto } from '../config/contact'
 import { WHAT_TO_SEND, CONTACT_INVITATION } from '../content/company'
 import { START_STEPS } from '../content/stories'
+import { SITE } from '../seo/site'
 import { useStory } from '../hooks/useStory'
 import { MailIcon, PhoneIcon } from '../components/icons'
 
@@ -55,7 +56,7 @@ const ContactPage = () => {
                                 <a key={r.label} href={r.href} className="card card-hover p-4 group"
                                     {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                                     <r.Icon className="text-marine" width={20} height={20} />
-                                    <div className="text-[12px] font-bold tracking-[0.08em] uppercase text-ink/45 mt-3">{r.label}</div>
+                                    <div className="text-[12px] font-bold tracking-[0.08em] uppercase text-ink/65 mt-3">{r.label}</div>
                                     <div className="text-[14px] font-semibold mt-1 [overflow-wrap:anywhere] group-hover:text-marine transition-colors">{r.value}</div>
                                 </a>
                             ))}
@@ -70,20 +71,23 @@ const ContactPage = () => {
                     <div className="lg:sticky lg:top-32">
                         <div className="eyebrow" data-reveal>What to send us</div>
                         <h2 className="display-md mt-5" data-split>Three things we are good at hearing about.</h2>
-                        <ul className="grid gap-4 mt-8">
+                        <ul className="grid gap-4 mt-8 max-md:mt-5 m-stack">
                             {WHAT_TO_SEND.map((w) => (
-                                <li key={w.num} className="card p-5" data-reveal>
+                                <li key={w.num} className="card p-5 m-row" data-reveal>
                                     <span className="grid-ref">{w.num}</span>
                                     <h3 className="font-display text-[18px] font-semibold mt-1">{w.title}</h3>
                                     <p className="text-[14px] leading-[1.6] text-ink/60 mt-1.5">{w.body}</p>
                                 </li>
                             ))}
                         </ul>
-                        <div className="card-mist p-5 mt-4" data-reveal>
-                            <div className="text-[12px] font-bold tracking-[0.08em] uppercase text-ink/45">Office & hours</div>
+                        <div className="card-mist p-5 mt-4 m-row max-md:!mt-0" data-reveal>
+                            <div className="text-[12px] font-bold tracking-[0.08em] uppercase text-ink/65">Office & hours</div>
                             <p className="text-[14.5px] leading-[1.7] text-ink/75 mt-2">
                                 {CONTACT.addressLines.join(' ')}<br />{CONTACT.hoursLong}
                             </p>
+                            <div className="text-[12px] font-bold tracking-[0.08em] uppercase text-ink/65 mt-5">Where we work</div>
+                            <p className="text-[14px] leading-[1.6] text-ink/70 mt-2">Our office is in Vasai West. We work with businesses across India and abroad, including in:</p>
+                            <ul className="flex flex-wrap gap-2 mt-3">{SITE.areas.map((a) => <li key={a} className="chip">{a}</li>)}</ul>
                         </div>
                     </div>
 
@@ -128,7 +132,7 @@ const ContactPage = () => {
                                 <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} required rows={6} className="field resize-none" placeholder="What is being done by hand, what has outgrown its system, or who you need on your team…"></textarea>
                             </div>
                             <div className="flex flex-wrap items-center justify-between gap-5 pt-1">
-                                <span className="text-[12.5px] leading-[1.6] text-ink/50 max-w-[34ch]">
+                                <span className="text-[12.5px] leading-[1.6] text-ink/65 max-w-[34ch]">
                                     Opens in your email app or WhatsApp, addressed to us. We never share your data.
                                 </span>
                                 <div className="flex flex-wrap gap-3">
@@ -144,11 +148,11 @@ const ContactPage = () => {
             <section className="section pt-0">
                 <div className="shell">
                     <div className="eyebrow" data-reveal>What happens next</div>
-                    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                    <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 max-md:block max-md:border-l-2 max-md:border-line max-md:ml-[7px] m-tl">
                         {START_STEPS.map((s, i) => (
                             <li key={s.title} className="card p-5" data-reveal>
-                                <span className="flow-num !bg-marine !text-white !border-marine">{i + 1}</span>
-                                <h3 className="font-display text-[17px] font-semibold mt-4">{s.title}</h3>
+                                <span className="flow-num !bg-marine !text-white !border-marine max-md:hidden">{i + 1}</span>
+                                <h3 className="font-display text-[17px] font-semibold mt-4 max-md:mt-0">{s.title}</h3>
                                 <p className="text-[13.5px] leading-[1.55] text-ink/60 mt-2">{s.body}</p>
                             </li>
                         ))}

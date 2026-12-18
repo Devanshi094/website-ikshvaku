@@ -17,6 +17,21 @@ if (typeof document !== 'undefined') {
     document.documentElement.classList.add('motion-forced')
 }
 
+// After any scroll settles (a long jump, an anchor link, a restored position),
+// make ScrollTrigger re-read where it is. Without this, a big instant jump can
+// leave the reveals under the new position waiting for one more scroll event.
+if (typeof window !== 'undefined') {
+    let settle = 0
+    window.addEventListener(
+        'scroll',
+        () => {
+            clearTimeout(settle)
+            settle = setTimeout(() => ScrollTrigger.update(), 140)
+        },
+        { passive: true }
+    )
+}
+
 let lenis = null
 
 /**

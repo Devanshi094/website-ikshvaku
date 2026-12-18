@@ -1,7 +1,9 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStory } from '../hooks/useStory'
 import SectionTitle from '../components/story/SectionTitle'
+import MobileFold from '../components/story/MobileFold'
+import Deferred from '../components/story/Deferred'
 import ClientMark from '../components/ClientMark'
 import FlowDiagram from '../components/story/FlowDiagram'
 import OcrDemo from '../components/story/OcrDemo'
@@ -27,11 +29,11 @@ const StoryVisual = ({ k }) => {
             return (
                 <div className="glass-deep p-6 sm:p-8">
                     <FlowDiagram steps={HDFC_PIPELINE} label="The HDFC Life pipeline" />
-                    <div className="grid sm:grid-cols-3 gap-3 mt-6">
+                    <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-6">
                         {HDFC_IMPACT.map((m) => (
-                            <div key={m.label} className="card-mist p-4">
-                                <div className="font-display text-[22px] font-semibold text-gradient">{m.value}</div>
-                                <div className="text-[12.5px] text-ink/55 mt-1">{m.label}</div>
+                            <div key={m.label} className="card-mist p-3 sm:p-4">
+                                <div className="font-display text-[13px] sm:text-[22px] font-semibold text-gradient">{m.value}</div>
+                                <div className="text-[11px] sm:text-[12.5px] leading-[1.35] text-ink/65 mt-1">{m.label}</div>
                             </div>
                         ))}
                     </div>
@@ -51,7 +53,7 @@ const StoryVisual = ({ k }) => {
                             <Spotlight key={m.name} className="card p-4" data-reveal>
                                 <span className="grid-ref">0{i + 1}</span>
                                 <div className="font-display text-[16px] font-semibold mt-1">{m.name}</div>
-                                <p className="text-[12.5px] leading-[1.5] text-ink/55 mt-1.5">{m.body}</p>
+                                <p className="text-[12.5px] leading-[1.5] text-ink/65 mt-1.5">{m.body}</p>
                             </Spotlight>
                         ))}
                     </div>
@@ -64,8 +66,8 @@ const StoryVisual = ({ k }) => {
                         <Frame shot="beautybarn-insights" alt="BeautyBarn Analytics AI insights anomaly feed" caption="AI insights: anomaly feed" />
                         <Frame shot="beautybarn-assistant" alt="BeautyBarn AI assistant answering from data" caption="AI assistant" parallax="-30" />
                     </div>
-                    <p className="text-[12px] text-ink/45 -mt-2">Screens show illustrative sample data, as in the portfolio.</p>
-                    <div className="glass-deep p-6"><div className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/45 mb-4">26 Ritual · from click to payout</div><FlowDiagram steps={RITUAL_PATH} compact interval={1800} /></div>
+                    <p className="text-[12px] text-ink/65 -mt-2">Screens show illustrative sample data, as in the portfolio.</p>
+                    <div className="glass-deep p-6"><div className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/65 mb-4">26 Ritual · from click to payout</div><FlowDiagram steps={RITUAL_PATH} compact interval={1800} /></div>
                     <div className="grid grid-cols-2 gap-3">
                         <Frame shot="ritual-landing" alt="26 Ritual branded landing page" url="beta.26ritual.com" />
                         <Frame shot="ritual-calculator" alt="26 Ritual earnings calculator" url="beta.26ritual.com" />
@@ -76,11 +78,15 @@ const StoryVisual = ({ k }) => {
     }
 }
 
+const STORY_PARTS = [['Problem'], ['Built'], ['Result']]
+
 const Story = ({ story, index }) => {
+    const [tab, setTab] = useState(0)
     const client = BY_KEY[story.key]
     const wide = ['pentaforce', 'beautybarn', 'vervali-systems'].includes(story.key)
 
     return (
+        <Deferred>
         <section id={`client-${story.key}`} className="section" style={{ scrollMarginTop: 96 }}>
             <div className="shell">
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-line" data-reveal>
@@ -96,31 +102,39 @@ const Story = ({ story, index }) => {
                 <div className={`grid gap-10 mt-10 ${wide ? '' : 'lg:grid-cols-[.9fr_1.1fr] items-center'}`}>
                     <div>
                         <h2 className="display-md max-w-[22ch]" data-split>{story.headline}</h2>
-                        <div className={`grid gap-5 mt-8 ${wide ? 'md:grid-cols-3' : ''}`}>
-                            {[['The problem', story.problem], ['What we built', story.built], ['The result', story.result]].map(([t, b]) => (
-                                <div key={t} className="pl-4 border-l-2 border-marine/30" data-reveal>
-                                    <h3 className="text-[12px] font-bold tracking-[0.1em] uppercase text-marine">{t}</h3>
-                                    <p className="text-[15px] leading-[1.65] text-ink/70 mt-2">{b}</p>
+                        <div className="md:hidden mt-6 m-tabs" role="tablist" aria-label="Story">
+                            {STORY_PARTS.map(([t], i) => (
+                                <button key={t} type="button" role="tab" aria-selected={tab === i} onClick={() => setTab(i)}>{t}</button>
+                            ))}
+                        </div>
+                        <div className={`grid gap-5 mt-8 max-md:mt-5 ${wide ? 'md:grid-cols-3' : ''}`}>
+                            {[['The problem', story.problem], ['What we built', story.built], ['The result', story.result]].map(([t, b], i) => (
+                                <div key={t} className={`pl-4 border-l-2 border-marine/30 ${tab === i ? '' : 'max-md:hidden'}`} data-reveal>
+                                    <h3 className="text-[12px] font-bold tracking-[0.1em] uppercase text-marine max-md:hidden">{t}</h3>
+                                    <p className="text-[15px] leading-[1.65] text-ink/70 mt-2 max-md:mt-0">{b}</p>
                                 </div>
                             ))}
                         </div>
                     </div>
-                    <div className="min-w-0" data-reveal><StoryVisual k={story.key} /></div>
+                    <div className="min-w-0" data-reveal>
+                        <MobileFold><StoryVisual k={story.key} /></MobileFold>
+                    </div>
                 </div>
             </div>
         </section>
+        </Deferred>
     )
 }
 
 const ProjectCard = ({ p }) => (
-    <Spotlight className="card card-hover p-6 flex flex-col" data-reveal>
+    <Spotlight className="card card-hover p-6 flex flex-col m-row" data-reveal>
         <div className="flex items-center justify-between gap-3">
             <span className="text-[12px] font-bold tracking-[0.08em] uppercase text-marine">{p.client ?? p.sector}</span>
             <span className="grid-ref">{p.grid}</span>
         </div>
         <h3 className="font-display text-[21px] font-semibold tracking-[-0.025em] leading-[1.2] mt-3">{p.title}</h3>
         <p className="text-[14.5px] leading-[1.6] text-ink/60 mt-2">{p.body}</p>
-        <ul className="grid gap-1.5 mt-5">
+        <ul className="grid gap-1.5 mt-5 max-md:hidden">
             {p.highlights.map((h) => <li key={h} className="flex gap-2.5 text-[13.5px] text-ink/70"><span className="dot mt-[7px]"></span>{h}</li>)}
         </ul>
     </Spotlight>
@@ -146,11 +160,11 @@ const ProjectsPage = () => {
                     <div data-core-slot className="h-[200px] lg:h-[300px]"></div>
                 </div>
                 <div className="shell mt-12">
-                    <p className="text-[12px] font-bold tracking-[0.12em] uppercase text-ink/40 mb-4">Jump to a client</p>
-                    <ul className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <p className="text-[12px] font-bold tracking-[0.12em] uppercase text-ink/65 mb-4">Jump to a client</p>
+                    <ul className="grid grid-cols-2 md:grid-cols-4 gap-3 max-md:gap-x-6 max-md:gap-y-0 m-stack">
                         {CLIENT_STORIES.map((s) => (
                             <li key={s.key} data-reveal>
-                                <a href={`#client-${s.key}`} className="card card-hover group h-[84px] px-5 flex items-center justify-between gap-3">
+                                <a href={`#client-${s.key}`} className="card card-hover group h-[84px] px-5 flex items-center justify-between gap-3 m-row !py-0 !h-[68px]">
                                     <ClientMark name={BY_KEY[s.key].name} logoKey={s.key} />
                                     <span className="hidden sm:inline text-marine opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true">↓</span>
                                 </a>
@@ -163,99 +177,107 @@ const ProjectsPage = () => {
             {CLIENT_STORIES.map((s, i) => <Story key={s.key} story={s} index={i} />)}
 
             {/* Data platforms */}
-            <section id="data-platforms" className="section" style={{ scrollMarginTop: 96 }}>
-                <div className="shell">
-                    <SectionTitle eyebrow="More work · Data engineering" title="Millions of records, moved and checked." lede="Migrations, ingestion and analytics platforms, built on configuration over code." />
-                    <div className="glass-deep p-4 sm:p-6 mt-10" data-reveal><PipelineViz /></div>
-                    <div className="grid lg:grid-cols-3 gap-4 mt-4">
-                        {['GCP Cloud Composer Migration', 'ETL Automation for HR Data Ingestion', 'Finance Data Engine — Trading & Fund Analytics'].map((t) => <ProjectCard key={t} p={project(t)} />)}
-                    </div>
-                </div>
-            </section>
-
-            {/* AI systems and platforms */}
-            <section className="section">
-                <div className="shell">
-                    <SectionTitle eyebrow="More work · AI systems & platforms" title="Reasoning systems and the platforms around them." />
-                    <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-4 mt-10">
-                        <Spotlight className="card p-6" data-reveal>
-                            <div className="flex items-center justify-between"><span className="text-[12px] font-bold tracking-[0.08em] uppercase text-marine">Retail · LangGraph</span><span className="grid-ref">A.01</span></div>
-                            <h3 className="font-display text-[21px] font-semibold tracking-[-0.025em] mt-3">Multi-Agent System</h3>
-                            <p className="text-[14.5px] leading-[1.6] text-ink/60 mt-2">{project('Multi-Agent System — LangGraph').body}</p>
-                            <div className="mt-6"><SupervisorTree /></div>
-                        </Spotlight>
-                        <div className="grid gap-4">
-                            <ProjectCard p={project('Healthcare AI Assistant')} />
-                            <ProjectCard p={project('Gaming Cafe Management System')} />
+            <Deferred>
+                <section id="data-platforms" className="section" style={{ scrollMarginTop: 96 }}>
+                    <div className="shell">
+                        <SectionTitle eyebrow="More work · Data engineering" title="Millions of records, moved and checked." lede="Migrations, ingestion and analytics platforms, built on configuration over code." />
+                        <div className="glass-deep p-4 sm:p-6 mt-10" data-reveal><PipelineViz /></div>
+                        <div className="grid lg:grid-cols-3 gap-4 mt-4 max-md:mt-6 m-stack">
+                            {['GCP Cloud Composer Migration', 'ETL Automation for HR Data Ingestion', 'Finance Data Engine — Trading & Fund Analytics'].map((t) => <ProjectCard key={t} p={project(t)} />)}
                         </div>
                     </div>
-                    <div className="mt-4"><ProjectCard p={project('HR Recruitment Platform')} /></div>
-                </div>
-            </section>
+                </section>
+            </Deferred>
+
+            {/* AI systems and platforms */}
+            <Deferred>
+                <section id="more-work" className="section" style={{ scrollMarginTop: 96 }}>
+                    <div className="shell">
+                        <SectionTitle eyebrow="More work · AI systems & platforms" title="Reasoning systems and the platforms around them." />
+                        <div className="grid lg:grid-cols-[1.1fr_.9fr] gap-4 mt-10">
+                            <Spotlight className="card p-6 m-row" data-reveal>
+                                <div className="flex items-center justify-between"><span className="text-[12px] font-bold tracking-[0.08em] uppercase text-marine">Retail · LangGraph</span><span className="grid-ref">A.01</span></div>
+                                <h3 className="font-display text-[21px] font-semibold tracking-[-0.025em] mt-3">Multi-Agent System</h3>
+                                <p className="text-[14.5px] leading-[1.6] text-ink/60 mt-2">{project('Multi-Agent System — LangGraph').body}</p>
+                                <div className="mt-6"><SupervisorTree /></div>
+                            </Spotlight>
+                            <div className="grid gap-4">
+                                <ProjectCard p={project('Healthcare AI Assistant')} />
+                                <ProjectCard p={project('Gaming Cafe Management System')} />
+                            </div>
+                        </div>
+                        <div className="mt-4"><ProjectCard p={project('HR Recruitment Platform')} /></div>
+                    </div>
+                </section>
+            </Deferred>
 
             {/* CRM & ERP */}
-            <section id="crm-erp" className="section" style={{ scrollMarginTop: 96 }}>
-                <div className="shell">
-                    <SectionTitle eyebrow="More work · Enterprise CRM & ERP" title="One programme, six sectors." lede={project('Enterprise CRM & ERP Programme').body} />
-                    <div className="card p-4 sm:p-8 mt-10 overflow-x-auto" data-reveal>
-                        <table className="data-table min-w-[560px]">
-                            <thead><tr><th>System</th><th>Domain</th><th>Scope delivered</th></tr></thead>
-                            <tbody>{CRM_PROGRAMME.map((r) => <tr key={r[0]}>{r.map((c) => <td key={c}>{c}</td>)}</tr>)}</tbody>
-                        </table>
+            <Deferred>
+                <section id="crm-erp" className="section" style={{ scrollMarginTop: 96 }}>
+                    <div className="shell">
+                        <SectionTitle eyebrow="More work · Enterprise CRM & ERP" title="One programme, six sectors." lede={project('Enterprise CRM & ERP Programme').body} />
+                        <div className="card p-4 sm:p-8 mt-10 overflow-x-auto" data-reveal>
+                            <table className="data-table min-w-[560px]">
+                                <thead><tr><th>System</th><th>Domain</th><th>Scope delivered</th></tr></thead>
+                                <tbody>{CRM_PROGRAMME.map((r) => <tr key={r[0]}>{r.map((c) => <td key={c}>{c}</td>)}</tr>)}</tbody>
+                            </table>
+                        </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            </Deferred>
 
             {/* Shopify & WordPress */}
-            <section id="web-commerce" className="section" style={{ scrollMarginTop: 96 }}>
-                <div className="shell">
-                    <SectionTitle eyebrow="More work · Shopify & WordPress" title="Storefronts and corporate sites, live." lede="Storefront engineering across jewellery, food, dance, wellness and music, and WordPress sites built into the theme." />
-                    <h3 className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/45 mt-12" data-reveal>Shopify stores · live</h3>
-                    <div className="grid md:grid-cols-2 gap-6 mt-5">
-                        {SHOPIFY_STORES.filter((s) => s.shot).map((s, i) => (
-                            <div key={s.name} data-reveal>
-                                <Frame shot={s.shot} alt={`${s.name} home page`} url={s.url} parallax={i % 2 ? '-30' : undefined} />
-                                <div className="flex flex-wrap items-baseline justify-between gap-2 mt-4">
-                                    <h4 className="font-display text-[19px] font-semibold">{s.name}</h4>
-                                    <span className="text-[12px] font-bold tracking-[0.08em] uppercase text-teal">{s.sector}</span>
+            <Deferred>
+                <section id="web-commerce" className="section" style={{ scrollMarginTop: 96 }}>
+                    <div className="shell">
+                        <SectionTitle eyebrow="More work · Shopify & WordPress" title="Storefronts and corporate sites, live." lede="Storefront engineering across jewellery, food, dance, wellness and music, and WordPress sites built into the theme." />
+                        <h3 className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/65 mt-12" data-reveal>Shopify stores · live</h3>
+                        <div className="swipe swipe-wide grid md:grid-cols-2 gap-6 mt-5">
+                            {SHOPIFY_STORES.filter((s) => s.shot).map((s, i) => (
+                                <div key={s.name} data-reveal>
+                                    <Frame shot={s.shot} alt={`${s.name} home page`} url={s.url} parallax={i % 2 ? '-30' : undefined} />
+                                    <div className="flex flex-wrap items-baseline justify-between gap-2 mt-4">
+                                        <h4 className="font-display text-[19px] font-semibold">{s.name}</h4>
+                                        <span className="text-[12px] font-bold tracking-[0.08em] uppercase text-teal">{s.sector}</span>
+                                    </div>
+                                    <ul className="flex flex-wrap gap-2 mt-3">{s.scope.map((x) => <li key={x} className="chip">{x}</li>)}</ul>
                                 </div>
-                                <ul className="flex flex-wrap gap-2 mt-3">{s.scope.map((x) => <li key={x} className="chip">{x}</li>)}</ul>
-                            </div>
-                        ))}
-                    </div>
-                    <div className="grid md:grid-cols-2 gap-4 mt-6">
-                        {SHOPIFY_STORES.filter((s) => !s.shot).map((s) => (
-                            <div key={s.name} className="card-mist p-5" data-reveal>
-                                <h4 className="font-display text-[17px] font-semibold">{s.name}</h4>
-                                <div className="text-[12px] font-bold tracking-[0.08em] uppercase text-teal mt-1">{s.sector}</div>
-                                <p className="text-[13.5px] text-ink/60 mt-2">{s.scope.join(' · ')}</p>
-                            </div>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
+                        <div className="grid md:grid-cols-2 gap-4 mt-6 m-stack">
+                            {SHOPIFY_STORES.filter((s) => !s.shot).map((s) => (
+                                <div key={s.name} className="card-mist p-5 m-row" data-reveal>
+                                    <h4 className="font-display text-[17px] font-semibold">{s.name}</h4>
+                                    <div className="text-[12px] font-bold tracking-[0.08em] uppercase text-teal mt-1">{s.sector}</div>
+                                    <p className="text-[13.5px] text-ink/60 mt-2">{s.scope.join(' · ')}</p>
+                                </div>
+                            ))}
+                        </div>
 
-                    <h3 className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/45 mt-16" data-reveal>WordPress sites · live</h3>
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
-                        {WORDPRESS_SHOTS.map((w, i) => {
-                            const row = WORDPRESS_SITES.find((r) => r[0] === w.name)
-                            return (
-                                <div key={w.name} data-reveal>
-                                    <Frame shot={w.shot} alt={`${w.name} home page`} url={w.url} parallax={i % 2 ? '-24' : undefined} />
-                                    <h4 className="font-display text-[17px] font-semibold mt-4">{w.name}</h4>
-                                    <div className="text-[12px] font-bold tracking-[0.08em] uppercase text-teal mt-1">{row?.[1]}</div>
-                                    <p className="text-[13px] leading-[1.55] text-ink/60 mt-2">{row?.[2]}</p>
-                                </div>
-                            )
-                        })}
+                        <h3 className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/65 mt-16" data-reveal>WordPress sites · live</h3>
+                        <div className="swipe swipe-wide grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-5">
+                            {WORDPRESS_SHOTS.map((w, i) => {
+                                const row = WORDPRESS_SITES.find((r) => r[0] === w.name)
+                                return (
+                                    <div key={w.name} data-reveal>
+                                        <Frame shot={w.shot} alt={`${w.name} home page`} url={w.url} parallax={i % 2 ? '-24' : undefined} />
+                                        <h4 className="font-display text-[17px] font-semibold mt-4">{w.name}</h4>
+                                        <div className="text-[12px] font-bold tracking-[0.08em] uppercase text-teal mt-1">{row?.[1]}</div>
+                                        <p className="text-[13px] leading-[1.55] text-ink/60 mt-2">{row?.[2]}</p>
+                                    </div>
+                                )
+                            })}
+                        </div>
+                        <div className="card p-4 sm:p-8 mt-8 overflow-x-auto" data-reveal>
+                            <div className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/65 mb-4">All WordPress corporate & industry sites</div>
+                            <table className="data-table min-w-[620px]">
+                                <thead><tr><th>Property</th><th>Sector</th><th>Scope</th></tr></thead>
+                                <tbody>{WORDPRESS_SITES.map((r) => <tr key={r[0]}>{r.map((c) => <td key={c}>{c}</td>)}</tr>)}</tbody>
+                            </table>
+                        </div>
                     </div>
-                    <div className="card p-4 sm:p-8 mt-8 overflow-x-auto" data-reveal>
-                        <div className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/45 mb-4">All WordPress corporate & industry sites</div>
-                        <table className="data-table min-w-[620px]">
-                            <thead><tr><th>Property</th><th>Sector</th><th>Scope</th></tr></thead>
-                            <tbody>{WORDPRESS_SITES.map((r) => <tr key={r[0]}>{r.map((c) => <td key={c}>{c}</td>)}</tr>)}</tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
+                </section>
+            </Deferred>
 
             <section className="section-tight">
                 <div className="shell">

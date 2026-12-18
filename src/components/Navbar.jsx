@@ -9,6 +9,7 @@ const NAV = [
     { name: 'Services', href: '/services' },
     { name: 'Projects', href: '/projects' },
     { name: 'About', href: '/about' },
+    { name: 'Blog', href: '/blog' },
     { name: 'Contact', href: '/contact' },
 ]
 
@@ -66,7 +67,7 @@ const Navbar = () => {
                 <Link to="/" className="flex items-center gap-2.5 mr-auto group min-w-0" aria-label="Ikshvaku Solutions, home">
                     <Logo className="w-8 h-8 flex-shrink-0 transition-transform duration-500 group-hover:rotate-[-6deg] group-hover:scale-105" />
                     <span className="font-display font-semibold text-[16px] tracking-[-0.02em] truncate">
-                        Ikshvaku<span className="text-ink/45 font-normal"> Solutions</span>
+                        Ikshvaku<span className="text-ink/65 font-normal"> Solutions</span>
                     </span>
                 </Link>
 
@@ -139,7 +140,7 @@ const Navbar = () => {
                     <Link to="/contact" className="btn-blue mt-8" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1}>
                         Start a project <span>→</span>
                     </Link>
-                    <p className="mt-4 text-[13.5px] text-ink/55">We respond within 24 hours.</p>
+                    <p className="mt-4 text-[13.5px] text-ink/65">We respond within 24 hours.</p>
                 </div>
             </div>
         </header>

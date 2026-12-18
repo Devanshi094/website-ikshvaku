@@ -1,1 +1,3 @@
-/*    /index.html   200
+# Netlify: every page is a prerendered file and unknown URLs get 404.html,
+# so there is deliberately no catch-all rewrite to /index.html.
+/services/   /services   301

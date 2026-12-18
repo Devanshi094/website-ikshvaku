@@ -31,10 +31,13 @@ export function useCycle(count, interval = 2600) {
 
 /** True while a media query matches. */
 export function useMedia(query) {
-    const [match, setMatch] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
+    // Starts false on the server and on the first client render so both agree
+    // (hydration needs identical output); the real value is read right after.
+    const [match, setMatch] = useState(false)
     useEffect(() => {
         const mq = window.matchMedia(query)
         const on = () => setMatch(mq.matches)
+        on()
         mq.addEventListener('change', on)
         return () => mq.removeEventListener('change', on)
     }, [query])

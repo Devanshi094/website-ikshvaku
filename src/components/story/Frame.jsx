@@ -1,4 +1,4 @@
-import { SHOTS } from './shots'
+import { SHOTS, SHOT_SIZES } from './shots'
 
 /** A real product screenshot in a light browser frame. */
 const Frame = ({ shot, alt, url, caption, className = '', parallax }) => (
@@ -8,9 +8,9 @@ const Frame = ({ shot, alt, url, caption, className = '', parallax }) => (
                 <i></i><i></i><i></i>
                 {url && <span>{url}</span>}
             </div>
-            <img src={SHOTS[shot]} alt={alt} loading="lazy" decoding="async" />
+            <img src={SHOTS[shot]} alt={alt} loading="lazy" decoding="async" {...SHOT_SIZES[shot]} />
         </div>
-        {caption && <figcaption className="text-[12.5px] text-ink/50 mt-3">{caption}</figcaption>}
+        {caption && <figcaption className="text-[12.5px] text-ink/65 mt-3">{caption}</figcaption>}
     </figure>
 )
 

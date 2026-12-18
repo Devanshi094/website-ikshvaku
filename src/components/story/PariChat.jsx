@@ -16,7 +16,7 @@ const PariChat = ({ showCall = true }) => {
     return (
         <div ref={ref} className={`grid gap-5 ${showCall ? 'lg:grid-cols-[1fr_1fr]' : ''}`}>
             <div className="card-mist p-4 flex flex-col gap-2.5 min-h-[330px]" aria-live="polite">
-                <div className="flex items-center gap-2 text-[12px] font-bold tracking-[0.1em] uppercase text-ink/45">
+                <div className="flex items-center gap-2 text-[12px] font-bold tracking-[0.1em] uppercase text-ink/65">
                     <span className="dot dot-live"></span> Genius Card · PARI
                 </div>
                 <AnimatePresence initial={false}>
@@ -37,13 +37,13 @@ const PariChat = ({ showCall = true }) => {
             {showCall && (
                 <div className="flex flex-col">
                     <div className="flex items-center justify-between">
-                        <span className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/45">Structured API call</span>
+                        <span className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/65">Structured API call</span>
                         <button type="button" className="link-arrow text-[12.5px]" onClick={() => select(0)}>Replay</button>
                     </div>
                     <Motion.pre className="code mt-3 flex-1" initial={false} animate={{ opacity: callReady ? 1 : 0.25 }}>
                         {PARI_CALL}
                     </Motion.pre>
-                    <p className="text-[12.5px] text-ink/50 mt-3">An illustrative interface, as shown in the portfolio. The response shapes are real.</p>
+                    <p className="text-[12.5px] text-ink/65 mt-3">An illustrative interface, as shown in the portfolio. The response shapes are real.</p>
                 </div>
             )}
         </div>

@@ -63,7 +63,7 @@ const OcrDemo = () => {
                 {/* The output */}
                 <div className="flex flex-col">
                     <div className="flex items-center justify-between">
-                        <span className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/45">Structured output</span>
+                        <span className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/65">Structured output</span>
                         <span className={`chip ${out ? 'chip-teal' : ''}`}>{out ? 'JSON / Excel' : 'Waiting'}</span>
                     </div>
                     <pre className="code mt-3 flex-1" aria-live="polite">
@@ -89,7 +89,7 @@ const OcrDemo = () => {
                     <p className="text-[13.5px] leading-[1.55] text-ink/60 mt-3 min-h-[42px]">{EXTRACTION_PATH[active].body}</p>
                 </div>
             </div>
-            <p className="text-[12px] text-ink/45 mt-4">Illustration of the extraction path with sample values — not client data.</p>
+            <p className="text-[12px] text-ink/65 mt-4">Illustration of the extraction path with sample values — not client data.</p>
         </div>
     )
 }

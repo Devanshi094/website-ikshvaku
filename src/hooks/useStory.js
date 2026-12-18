@@ -24,16 +24,21 @@ export function useStory(scope, deps = []) {
             const q = (sel) => [...root.querySelectorAll(sel)]
 
             q('[data-split]').forEach((el) => {
-                const split = SplitText.create(el, { type: 'words', mask: 'words', maskClass: 'split-mask' })
-                const immediate = el.dataset.split === 'now'
-                gsap.from(split.words, {
-                    yPercent: 110,
-                    duration: 1,
-                    ease: 'expo.out',
-                    stagger: 0.055,
-                    delay: immediate ? 0.15 : 0,
-                    scrollTrigger: immediate ? undefined : { trigger: el, start: 'top 88%', once: true },
-                })
+                const run = () => {
+                    const split = SplitText.create(el, { type: 'words', mask: 'words', maskClass: 'split-mask' })
+                    gsap.from(split.words, {
+                        yPercent: 110,
+                        duration: 1,
+                        ease: 'expo.out',
+                        stagger: 0.055,
+                        delay: el.dataset.split === 'now' ? 0.15 : 0,
+                    })
+                }
+                // The headline at the top of the page animates straight away. Every
+                // other one is split into words only as it nears the screen, so a long
+                // page does not pay for dozens of headlines it has not reached.
+                if (el.dataset.split === 'now') run()
+                else ScrollTrigger.create({ trigger: el, start: 'top 135%', once: true, onEnter: run })
             })
 
             q('[data-scrub-words]').forEach((el) => {

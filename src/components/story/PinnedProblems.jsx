@@ -10,14 +10,14 @@ const Panel = ({ p }) => (
     <div className="glass-deep p-6 sm:p-9">
         <div className="flex items-center justify-between gap-4">
             <span className="chip chip-blue">{p.ref}</span>
-            <span className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/40">Before → after</span>
+            <span className="text-[12px] font-bold tracking-[0.1em] uppercase text-ink/65">Before → after</span>
         </div>
         <h3 className="font-display text-[clamp(24px,2.4vw,32px)] font-semibold tracking-[-0.03em] leading-[1.1] mt-6">{p.title}</h3>
         <p className="body mt-3 max-w-[52ch]">{p.body}</p>
         <div className="grid sm:grid-cols-[1fr_auto_1fr] gap-4 items-center mt-8">
             <ul className="grid gap-2">
                 {p.before.map((b) => (
-                    <li key={b} className="chip justify-start text-ink/45 line-through decoration-ink/25">{b}</li>
+                    <li key={b} className="chip justify-start text-ink/65 line-through decoration-ink/25">{b}</li>
                 ))}
             </ul>
             <span className="hidden sm:grid w-10 h-10 rounded-full bg-[#EDF1FF] text-marine place-items-center" aria-hidden="true">→</span>
@@ -30,6 +30,36 @@ const Panel = ({ p }) => (
         <Link to="/services" className="link-arrow mt-8">Answered by {p.answer} →</Link>
     </div>
 )
+
+/** Phone and tablet: a tap-to-open list, one problem open at a time. */
+const ProblemAccordion = () => {
+    const [open, setOpen] = useState(0)
+    return (
+        <ul className="mt-8 border-b border-line">
+            {PROBLEMS.map((p, i) => {
+                const on = open === i
+                return (
+                    <li key={p.id} className="border-t border-line">
+                        <button type="button" className="w-full flex items-start gap-4 py-5 text-left" aria-expanded={on} onClick={() => setOpen(on ? -1 : i)}>
+                            <span className="grid-ref mt-1.5">{String(i + 1).padStart(2, '0')}</span>
+                            <span className="flex-1 font-display text-[19px] font-semibold tracking-[-0.02em] leading-[1.25]">{p.title}</span>
+                            <span className={`mt-0.5 grid place-items-center w-7 h-7 rounded-full border border-line-strong text-marine transition-transform duration-500 ${on ? 'rotate-45' : ''}`} aria-hidden="true">+</span>
+                        </button>
+                        <div className="acc-panel" data-open={on}>
+                            <div>
+                                <p className="body pb-4 pl-[38px]">{p.body}</p>
+                                <div className="pl-[38px] pb-5 grid gap-1.5">
+                                    {p.after.map((a) => <span key={a} className="chip chip-teal justify-start"><span className="dot"></span>{a}</span>)}
+                                    <Link to="/services" className="link-arrow mt-3">Answered by {p.answer} →</Link>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                )
+            })}
+        </ul>
+    )
+}
 
 /**
  * The problems companies bring us. On desktop the section holds still while
@@ -65,9 +95,9 @@ const PinnedProblems = ({ header }) => {
 
     if (!pinned) {
         return (
-            <div className="shell grid gap-6">
+            <div className="shell">
                 {header}
-                {PROBLEMS.map((p) => <div key={p.id} data-reveal><Panel p={p} /></div>)}
+                <ProblemAccordion />
             </div>
         )
     }

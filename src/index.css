@@ -15,7 +15,7 @@
   --color-marine: #2353FF;
   --color-blue: #2353FF;
   --color-clay: #0FA899;
-  --color-teal: #0FA899;
+  --color-teal: #087A6E;
 
   --font-sans: 'Manrope', 'Helvetica Neue', Helvetica, sans-serif;
   --font-display: 'Space Grotesk', sans-serif;
@@ -32,6 +32,7 @@
   --blue-2: #5B7CFF;
   --blue-soft: #EDF1FF;
   --teal: #0FA899;
+  --teal-text: #087A6E;
   --teal-soft: #E5F7F4;
   --clay: #0FA899;
   --line: #E6EAF2;
@@ -196,7 +197,7 @@
     font-weight: 600;
     letter-spacing: .1em;
     font-variant-numeric: tabular-nums;
-    color: var(--teal);
+    color: var(--teal-text);
   }
 
   .grid-ref-quiet { color: var(--ink-3); }
@@ -279,7 +280,7 @@
   }
 
   .chip-blue { background: var(--blue-soft); border-color: rgba(35, 83, 255, .18); color: var(--blue); }
-  .chip-teal { background: var(--teal-soft); border-color: rgba(15, 168, 153, .22); color: #0B8579; }
+  .chip-teal { background: var(--teal-soft); border-color: rgba(15, 168, 153, .22); color: #087A6E; }
 
   .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
   .dot-live { box-shadow: 0 0 0 0 rgba(15, 168, 153, .5); animation: pulse-ring 2.2s infinite; }
@@ -372,7 +373,7 @@
     transition: border-color .4s var(--ease), box-shadow .4s var(--ease), transform .4s var(--ease);
   }
   .flow-node[data-active='true'] { border-color: rgba(35, 83, 255, .45); box-shadow: 0 18px 40px -22px rgba(35, 83, 255, .55); transform: translateY(-2px); }
-  .flow-node[data-done='true'] .flow-num { background: var(--teal-soft); color: #0B8579; border-color: transparent; }
+  .flow-node[data-done='true'] .flow-num { background: var(--teal-soft); color: #087A6E; border-color: transparent; }
   .flow-num {
     display: inline-grid;
     place-items: center;
@@ -401,7 +402,7 @@
   .frame { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-2); }
   .frame-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--mist); }
   .frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: #D7DDE8; }
-  .frame-bar span { margin-left: 10px; font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+  .frame-bar span { margin-left: 10px; font-size: 11.5px; color: var(--ink-2); font-weight: 600; }
   .frame img { display: block; width: 100%; height: auto; }
 
   /* ---- Code panel (light) ---- */
@@ -419,7 +420,7 @@
     overflow-wrap: anywhere;
   }
   .code .k { color: var(--blue); }
-  .code .s { color: #0B8579; }
+  .code .s { color: #087A6E; }
 
   /* ---- Client logos ---- */
 
@@ -620,3 +621,121 @@
 
 .scanline { position: absolute; left: 6%; right: 6%; top: 8%; height: 2px; background: linear-gradient(90deg, transparent, var(--blue), transparent); box-shadow: 0 0 18px 4px rgba(35, 83, 255, .25); animation: scan 2.2s ease-in-out infinite alternate; }
 @keyframes g-drop { from { top: -12px; } to { top: 100%; } }
+
+/* ========================================
+   PHONES — less scrolling, same content
+   Unlayered on purpose: it must beat Tailwind's layered utilities.
+   ======================================== */
+
+/* Groups of cards become a swipe row instead of a tall stack */
+@media (max-width: 767px) {
+  .swipe {
+    display: flex !important;
+    overflow-x: auto;
+    gap: 12px !important;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    scroll-padding-inline: 20px;
+    padding-bottom: 6px;
+  }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { flex: 0 0 82%; min-width: 0; scroll-snap-align: start; }
+  .swipe.swipe-wide > * { flex-basis: 90%; }
+  .swipe > li, .swipe > div { margin: 0; }
+}
+@media (min-width: 640px) and (max-width: 767px) {
+  .swipe { margin-inline: -32px; padding-inline: 32px; scroll-padding-inline: 32px; }
+}
+
+@media (max-width: 767px) {
+  /* Tighter vertical rhythm */
+  .section { padding: 44px 0; }
+  .section-tight { padding: 32px 0; }
+  .section-head { padding-bottom: 12px; }
+
+  /* The cube keeps a place in every section, just a smaller one */
+  [data-core-slot] { height: 110px !important; }
+  #home [data-core-slot] { height: 190px !important; }
+
+  /* Flow diagrams scroll sideways instead of stacking one stage per row */
+  .flow-cols { display: flex !important; overflow-x: auto; gap: 10px; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -4px; padding: 4px; }
+  .flow-cols::-webkit-scrollbar { display: none; }
+  .flow-cols > li { flex: 0 0 72%; scroll-snap-align: start; }
+
+  .lede { font-size: 16px; line-height: 1.6; }
+  .glass-deep { border-radius: 20px; }
+}
+
+/* ========================================
+   PHONES — a different layout, not shrunken cards
+   Editorial rows, hairlines, accordions and a timeline.
+   Unlayered so it wins over Tailwind's layered utilities.
+   ======================================== */
+@media (max-width: 767px) {
+  /* A card becomes a plain row between two hairlines */
+  .m-row {
+    background: none !important;
+    border: 0 !important;
+    border-top: 1px solid var(--line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 18px 0 !important;
+    transform: none !important;
+  }
+  .m-row::after { display: none !important; }
+  .m-stack > .m-row:last-child { border-bottom: 1px solid var(--line) !important; }
+  .m-stack { gap: 0 !important; }
+
+  /* Service row: small glyph, then title and one line */
+  .m-svc { display: grid !important; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: start; }
+  .m-svc .glyph { width: 46px; height: 46px; border-radius: 13px; }
+  .m-svc .glyph svg { width: 28px; height: 28px; }
+
+  /* Industry names as tags */
+  .m-chip {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 999px;
+    background: #fff;
+    font-size: 13px;
+  }
+
+  /* Vertical timeline */
+  .m-tl { display: block !important; border-left: 2px solid var(--line); margin-left: 7px; }
+  .m-tl > li {
+    position: relative;
+    padding: 0 0 24px 22px !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+  }
+  .m-tl > li:last-child { padding-bottom: 0 !important; }
+  .m-tl > li::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--blue);
+  }
+
+  .m-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 12px; background: var(--mist); border: 1px solid var(--line); }
+  .m-tabs button { padding: 10px 4px; border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--ink-2); transition: all .3s var(--ease); }
+  .m-tabs button[aria-selected='true'] { background: #fff; color: var(--blue); box-shadow: var(--shadow-1); }
+}
+
+/* Accordion panel: grid-rows animates height without measuring it */
+.acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.acc-panel > div { overflow: hidden; }
+.acc-panel[data-open='true'] { grid-template-rows: 1fr; }
+
